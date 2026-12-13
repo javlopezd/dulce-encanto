@@ -1,6 +1,7 @@
 package cl.dulceencanto.model;
 
 public class Cliente {
+    private int id;
     private String nombre;
     private String telefono;
     private String correo;
@@ -10,10 +11,18 @@ public class Cliente {
         setTelefono(telefono);
         setCorreo(correo);
     }
-
+    public int getId() {return id; }
     public String getNombre() { return nombre; }
     public String getTelefono() { return telefono; }
     public String getCorreo() { return correo; }
+
+
+    public void setId(int id) {
+        if (id < 0) {
+            throw new IllegalArgumentException("El ID no puede ser negativo. ");
+        }
+        this.id = id;
+    }
 
     public void setNombre(String nombre) {
         if (nombre == null || nombre.trim().length() < 2) {

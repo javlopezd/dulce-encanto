@@ -25,7 +25,7 @@ public abstract class Pedido {
         if (fechaEntrega == null) throw new IllegalArgumentException("La fecha de entrega es obligatoria.");
         if (codigo == null || codigo.isBlank()) throw new IllegalArgumentException("El código del pedido es obligatorio.");
         this.fechaRegistro = fechaRegistro;
-        this.fechaEntrega = fechaEntrega;
+        setFechaEntrega(fechaEntrega);
         this.codigo = codigo.trim();
     }
 
