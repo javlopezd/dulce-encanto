@@ -4,9 +4,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/** Centraliza la conexión JDBC. Las credenciales no deben repetirse en otras clases. */
 public final class ConexionBD {
-    private static final String URL = "jdbc:mysql://localhost:3306/dulce_encanto";
+    private static final String URL = "jdbc:mysql://localhost:3306/dulce_encanto?useUnicode=true&characterEncoding=UTF-8";
     private static final String USUARIO = "root";
     private static final String CLAVE = "";
 

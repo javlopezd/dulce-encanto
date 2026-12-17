@@ -11,37 +11,57 @@ public class Cliente {
         setTelefono(telefono);
         setCorreo(correo);
     }
-    public int getId() {return id; }
+
+    public int getId() { return id; }
     public String getNombre() { return nombre; }
     public String getTelefono() { return telefono; }
     public String getCorreo() { return correo; }
 
-
     public void setId(int id) {
         if (id < 0) {
-            throw new IllegalArgumentException("El ID no puede ser negativo. ");
+            throw new IllegalArgumentException("El identificador del cliente no puede ser negativo.");
         }
         this.id = id;
     }
 
     public void setNombre(String nombre) {
-        if (nombre == null || nombre.trim().length() < 2) {
-            throw new IllegalArgumentException("El nombre debe tener al menos 2 caracteres.");
+        String valor = nombre == null ? "" : nombre.trim();
+        if (valor.isEmpty()) {
+            throw new IllegalArgumentException("Nombre del cliente: es obligatorio. Escriba nombre y apellido (ejemplo: Camila Soto).");
         }
-        this.nombre = nombre.trim();
+        if (!valor.matches("\\p{L}[\\p{L} '.-]*\\p{L}") || !valor.contains(" ")) {
+            throw new IllegalArgumentException("Nombre del cliente: escriba nombre y apellido usando solo letras y espacios, sin números ni símbolos (ejemplo: Camila Soto).");
+        }
+        if (valor.length() > 80) {
+            throw new IllegalArgumentException("Nombre del cliente: use como máximo 80 caracteres.");
+        }
+        this.nombre = valor;
     }
 
     public void setTelefono(String telefono) {
-        if (telefono == null || !telefono.trim().matches("\\+?[0-9]{8,15}")) {
-            throw new IllegalArgumentException("El teléfono debe contener entre 8 y 15 dígitos; puede comenzar con +.");
+        String valor = telefono == null ? "" : telefono.trim();
+        if (valor.isEmpty()) {
+            throw new IllegalArgumentException("Teléfono: es obligatorio. Escriba entre 8 y 15 dígitos (ejemplo: +56912345678).");
         }
-        this.telefono = telefono.trim();
+        if (!valor.matches("\\+?[0-9]{8,15}")) {
+            throw new IllegalArgumentException("Teléfono: use solo dígitos, entre 8 y 15, con un + opcional al inicio y sin espacios ni guiones (ejemplo: +56912345678).");
+        }
+        this.telefono = valor;
     }
 
     public void setCorreo(String correo) {
-        if (correo == null || !correo.trim().matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
-            throw new IllegalArgumentException("El correo debe tener un formato válido, por ejemplo nombre@dominio.cl.");
+        String valor = correo == null ? "" : correo.trim();
+        if (valor.isEmpty()) {
+            throw new IllegalArgumentException("Correo electrónico: es obligatorio. Use el formato nombre@dominio.cl (ejemplo: camila@correo.cl).");
         }
-        this.correo = correo.trim();
+        if (valor.length() > 100 || !valor.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$")) {
+            throw new IllegalArgumentException("Correo electrónico: revise que tenga @, un dominio y no supere 100 caracteres, sin espacios (ejemplo: camila@correo.cl).");
+        }
+        this.correo = valor;
+    }
+
+    @Override
+    public String toString() {
+        return nombre;
     }
 }

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cl.dulceencanto.controller.PedidoFormController"
+            prefWidth="640" prefHeight="700">
+
+    <top>
+        <VBox styleClass="encabezado">
+            <Label fx:id="lblTitulo" text="Nuevo pedido" styleClass="titulo"/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <VBox spacing="14">
+                <padding>
+                    <Insets top="16" right="24" bottom="16" left="24"/>
+                </padding>
+
+                <fx:define>
+                    <ToggleGroup fx:id="grupoCliente"/>
+                </fx:define>
+
+                <Label text="Datos del pedido" styleClass="seccion" maxWidth="Infinity"/>
+                <GridPane hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Código del pedido" styleClass="etiqueta" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCodigo" editable="false" disable="true" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Fecha de registro" styleClass="etiqueta" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpRegistro" disable="true" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Fecha de entrega *" styleClass="etiqueta" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpEntrega" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Estado" styleClass="etiqueta" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtEstado" editable="false" disable="true" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Descripción / dedicatoria" styleClass="etiqueta" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="txtDescripcion" prefRowCount="2" wrapText="true" promptText="Opcional, máximo 200 caracteres" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Tipo de pedido *" styleClass="etiqueta" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTipo" promptText="Seleccione un tipo" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Label text="Cliente" styleClass="seccion" maxWidth="Infinity"/>
+                <HBox spacing="20">
+                    <RadioButton fx:id="rbExistente" text="Cliente existente" toggleGroup="$grupoCliente" selected="true"/>
+                    <RadioButton fx:id="rbNuevo" text="Cliente nuevo" toggleGroup="$grupoCliente"/>
+                </HBox>
+                <ComboBox fx:id="cmbCliente" promptText="Seleccione un cliente" maxWidth="Infinity"/>
+                <GridPane fx:id="panelClienteNuevo" hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Nombre completo *" styleClass="etiqueta" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombre" promptText="Ejemplo: Camila Soto" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Teléfono *" styleClass="etiqueta" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtTelefono" promptText="Ejemplo: +56912345678" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Correo electrónico *" styleClass="etiqueta" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCorreo" promptText="Ejemplo: camila@correo.cl" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Label text="Datos de la torta" styleClass="seccion" maxWidth="Infinity"/>
+                <GridPane fx:id="panelTorta" hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Porciones (10 a 40) *" styleClass="etiqueta" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPorciones" promptText="Ejemplo: 20" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Pisos (1 a 3) *" styleClass="etiqueta" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPisos" promptText="Ejemplo: 2" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Relleno *" styleClass="etiqueta" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbRelleno" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Decoración *" styleClass="etiqueta" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbDecoracion" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Label text="Datos de la caja de dulces" styleClass="seccion" maxWidth="Infinity"/>
+                <GridPane fx:id="panelCaja" hgap="12" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Unidades (6 a 24) *" styleClass="etiqueta" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtUnidades" promptText="Ejemplo: 12" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Variedad *" styleClass="etiqueta" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbVariedad" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Presentación *" styleClass="etiqueta" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbPresentacion" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="10" right="24" bottom="14" left="24"/>
+            </padding>
+            <Button text="Cancelar" styleClass="boton-secundario" onAction="#cancelar" cancelButton="true"/>
+            <Button fx:id="btnGuardar" text="Guardar pedido" onAction="#guardar" defaultButton="true"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

@@ -4,7 +4,6 @@ import cl.dulceencanto.dao.ClienteDAO;
 import cl.dulceencanto.model.Cliente;
 import java.util.List;
 
-/** Centraliza las operaciones de clientes; el controlador debe depender de Repository, no del DAO concreto. */
 public class ClienteRepository {
     private final ClienteDAO clienteDAO;
 

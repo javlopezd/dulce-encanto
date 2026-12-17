@@ -3,6 +3,7 @@ package cl.dulceencanto.repository;
 import cl.dulceencanto.dao.PedidoDAO;
 import cl.dulceencanto.model.Pedido;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class PedidoRepository {
@@ -27,5 +28,9 @@ public class PedidoRepository {
 
     public void eliminar(String codigo) {
         pedidoDAO.eliminar(codigo);
+    }
+
+    public int siguienteCorrelativo(LocalDate fecha) {
+        return pedidoDAO.siguienteCorrelativo(fecha);
     }
 }
