@@ -4,7 +4,7 @@ Aplicación de escritorio (JavaFX + MySQL) para administrar los pedidos personal
 
 Integrantes: Eduardo Estrada y Javiera López
 
-Repositorio: https://github.com/USUARIO/REPOSITORIO
+Repositorio https://github.com/javlopezd/dulce-encanto
 
 ## Tecnologías
 
